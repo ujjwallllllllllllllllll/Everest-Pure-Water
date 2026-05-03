@@ -1,362 +1,1195 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Everest Pure - Pristine Himalayan Hydration</title>
-    <style>
-        :root {
-            --light-blue: #e3f2fd;
-            --white: #ffffff;
-            --premium-blue: #0d47a1;
-            --soft-gray: #f8f9fa;
-            --shadow: 0 4px 20px rgba(0,0,0,0.05);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Everest Spring Water - Premium Himalayan water sourced from the heart of Mount Everest." />
+  <title>Everest Spring Water</title>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            scroll-behavior: smooth;
-        }
+  <style>
+    :root{
+      --primary:#0b5fa5;
+      --primary-dark:#083f6e;
+      --secondary:#19a7ce;
+      --accent:#e9f7ff;
+      --text:#1b2430;
+      --muted:#5f6b7a;
+      --white:#ffffff;
+      --bg:#f6fbff;
+      --card:#ffffff;
+      --border:#d9e7f3;
+      --shadow:0 10px 30px rgba(12, 48, 84, 0.08);
+      --radius:20px;
+      --max:1200px;
+    }
 
-        body {
-            background: linear-gradient(135deg, var(--white) 0%, var(--light-blue) 100%);
-            color: #333;
-            line-height: 1.6;
-        }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
 
-        /* NAVIGATION */
-        nav {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 1.5rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: var(--shadow);
-        }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea{font:inherit}
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--premium-blue);
-            letter-spacing: 2px;
-        }
+    .container{
+      width:min(100% - 32px, var(--max));
+      margin-inline:auto;
+    }
 
-        .nav-links a {
-            text-decoration: none;
-            color: #555;
-            margin-left: 2rem;
-            font-weight: 600;
-            transition: 0.3s;
-        }
+    /* Header */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(255,255,255,0.92);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(217,231,243,0.8);
+    }
 
-        .nav-links a:hover {
-            color: var(--premium-blue);
-        }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      min-height:76px;
+    }
 
-        /* HERO SECTION */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 10%;
-            background: radial-gradient(circle at center, rgba(255,255,255,0.😎 0%, rgba(227,242,253,0.4) 100%);
-        }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      letter-spacing:0.2px;
+      color:var(--primary-dark);
+    }
 
-        .hero h1 {
-            font-size: 4rem;
-            color: var(--premium-blue);
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-        }
+    .brand-mark{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      background:linear-gradient(135deg, var(--primary), var(--secondary));
+      display:grid;
+      place-items:center;
+      color:white;
+      box-shadow:var(--shadow);
+      flex:0 0 auto;
+    }
 
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin-bottom: 2rem;
-        }
+    .brand-mark svg{width:22px;height:22px;fill:white}
 
-        .cta-btn {
-            padding: 1rem 2.5rem;
-            background: var(--premium-blue);
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            transition: 0.3s;
-            box-shadow: 0 4px 15px rgba(13, 71, 161, 0.3);
-        }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:24px;
+      list-style:none;
+    }
 
-        .cta-btn:hover {
-            transform: translateY(-3px);
-            background: #1565c0;
-        }
+    .nav-links a{
+      color:var(--muted);
+      font-weight:600;
+      transition:0.25s ease;
+    }
 
-        /* SECTIONS */
-        section {
-            padding: 100px 10%;
-        }
+    .nav-links a:hover,
+    .nav-links a:focus{
+      color:var(--primary);
+    }
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-        }
+    .nav-cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px 18px;
+      border-radius:999px;
+      background:var(--primary);
+      color:white;
+      font-weight:700;
+      box-shadow:0 8px 18px rgba(11,95,165,0.18);
+      transition:0.25s ease;
+      white-space:nowrap;
+    }
 
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--premium-blue);
-        }
+    .nav-cta:hover{background:var(--primary-dark);transform:translateY(-1px)}
 
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
+    .menu-btn{
+      display:none;
+      width:44px;
+      height:44px;
+      border:none;
+      border-radius:12px;
+      background:#eef6fb;
+      color:var(--primary-dark);
+      cursor:pointer;
+    }
 
-        .product-card {
-            background: var(--white);
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            transition: 0.4s;
-            border: 1px solid var(--light-blue);
-        }
+    .menu-btn svg{width:22px;height:22px;fill:currentColor}
 
-        .product-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow);
-        }
+    /* Hero */
+    .hero{
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(rgba(5,18,32,0.58), rgba(5,18,32,0.58)),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80")
+        center/cover no-repeat;
+      color:white;
+      padding:110px 0 90px;
+    }
 
-        .product-icon {
-            font-size: 3rem;
-            color: var(--premium-blue);
-            margin-bottom: 20px;
-        }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr 0.9fr;
+      gap:32px;
+      align-items:center;
+    }
 
-        .price {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #444;
-            margin: 15px 0;
-        }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.18);
+      color:#eef9ff;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:18px;
+    }
 
-        /* DISTRIBUTION */
-        .distribution {
-            background: var(--soft-gray);
-            border-radius: 30px;
-            margin: 50px 10%;
-            padding: 60px;
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            text-align: center;
-        }
+    .hero h1{
+      font-size:clamp(2.2rem, 4vw, 4.6rem);
+      line-height:1.05;
+      margin-bottom:18px;
+      max-width:11ch;
+    }
 
-        .dist-item {
-            flex: 1;
-            min-width: 250px;
-            padding: 20px;
-        }
+    .hero p{
+      max-width:62ch;
+      color:rgba(255,255,255,0.88);
+      font-size:1.05rem;
+      margin-bottom:28px;
+    }
 
-        /* FOOTER */
-        footer {
-            background: var(--premium-blue);
-            color: white;
-            padding: 80px 10% 20px;
-        }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      align-items:center;
+    }
 
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-bottom: 50px;
-        }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 20px;
+      border-radius:14px;
+      border:1px solid transparent;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.25s ease;
+    }
 
-        .footer-section h3 {
-            margin-bottom: 20px;
-            font-size: 1.4rem;
-            border-left: 4px solid var(--light-blue);
-            padding-left: 15px;
-        }
+    .btn-primary{
+      background:var(--secondary);
+      color:white;
+      box-shadow:0 8px 18px rgba(25,167,206,0.22);
+    }
 
-        .footer-section p, .footer-section li {
-            font-size: 0.9rem;
-            margin-bottom: 10px;
-            list-style: none;
-            opacity: 0.9;
-        }
+    .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.02)}
 
-        .contact-form input, .contact-form textarea {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 10px;
-            border-radius: 5px;
-            border: none;
-        }
+    .btn-light{
+      background:rgba(255,255,255,0.1);
+      border-color:rgba(255,255,255,0.2);
+      color:white;
+      backdrop-filter:blur(10px);
+    }
 
-        .submit-btn {
-            background: var(--light-blue);
-            color: var(--premium-blue);
-            border: none;
-            padding: 10px 25px;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 5px;
-        }
+    .btn-light:hover{background:rgba(255,255,255,0.16)}
 
-        .copyright {
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 20px;
-            font-size: 0.8rem;
-        }
+    .hero-card{
+      background:rgba(255,255,255,0.1);
+      border:1px solid rgba(255,255,255,0.18);
+      border-radius:28px;
+      padding:22px;
+      backdrop-filter:blur(12px);
+      box-shadow:var(--shadow);
+    }
 
-        .spacer { height: 50px; }
+    .hero-card-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
 
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .nav-links { display: none; }
-        }
-    </style>
+    .stat{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:1.7rem;
+      margin-bottom:4px;
+    }
+
+    .stat span{
+      color:rgba(255,255,255,0.82);
+      font-size:0.95rem;
+    }
+
+    /* Sections */
+    section{
+      padding:84px 0;
+    }
+
+    .section-head{
+      text-align:center;
+      margin-bottom:34px;
+    }
+
+    .section-head h2{
+      font-size:clamp(1.8rem, 2.6vw, 3rem);
+      color:var(--primary-dark);
+      margin-bottom:10px;
+    }
+
+    .section-head p{
+      color:var(--muted);
+      max-width:760px;
+      margin-inline:auto;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:28px;
+      align-items:center;
+    }
+
+    .story-image,
+    .about-image{
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      min-height:320px;
+    }
+
+    .story-image img,
+    .about-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .panel{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .panel h3{
+      color:var(--primary-dark);
+      font-size:1.5rem;
+      margin-bottom:14px;
+    }
+
+    .panel p{color:var(--muted);margin-bottom:14px}
+
+    .benefits{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .benefit-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+
+    .benefit-icon{
+      width:52px;
+      height:52px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:var(--accent);
+      color:var(--primary);
+      margin-bottom:16px;
+    }
+
+    .benefit-icon svg{width:24px;height:24px;fill:currentColor}
+
+    .benefit-card h3{
+      margin-bottom:10px;
+      color:var(--primary-dark);
+    }
+
+    .benefit-card p{color:var(--muted)}
+
+    /* Products */
+    .product-toolbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:20px;
+    }
+
+    .product-toolbar .note{
+      color:var(--muted);
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+    }
+
+    .product-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      min-height:100%;
+    }
+
+    .product-card .thumb{
+      height:180px;
+      overflow:hidden;
+      background:#dfeefa;
+    }
+
+    .product-card .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .product-body{
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      flex:1;
+    }
+
+    .product-body h3{
+      color:var(--primary-dark);
+      font-size:1.15rem;
+    }
+
+    .badge-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .badge{
+      font-size:12px;
+      font-weight:700;
+      color:var(--primary);
+      background:#eaf6ff;
+      border:1px solid #d3e9fb;
+      padding:6px 10px;
+      border-radius:999px;
+    }
+
+    .price-row{
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:auto;
+    }
+
+    .price{
+      font-size:1.25rem;
+      font-weight:800;
+      color:var(--primary-dark);
+    }
+
+    .small{
+      color:var(--muted);
+      font-size:0.92rem;
+    }
+
+    .product-btn{
+      margin-top:14px;
+      width:100%;
+      padding:12px 16px;
+      border:none;
+      border-radius:14px;
+      background:var(--primary);
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.25s ease;
+    }
+
+    .product-btn:hover{background:var(--primary-dark)}
+
+    /* Sustainability */
+    .sustainability{
+      background:linear-gradient(180deg, #f7fcff, #eef8ff);
+      border-top:1px solid #dceaf7;
+      border-bottom:1px solid #dceaf7;
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+
+    .step{
+      background:white;
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+
+    .step .num{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:var(--primary);
+      color:white;
+      font-weight:800;
+      margin-bottom:14px;
+    }
+
+    .step h3{margin-bottom:8px;color:var(--primary-dark)}
+    .step p{color:var(--muted)}
+
+    /* Testimonials */
+    .testimonials{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .quote{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+
+    .quote p{
+      color:var(--muted);
+      margin-bottom:18px;
+    }
+
+    .quote strong{color:var(--primary-dark)}
+    .stars{color:#f5b301;font-size:1rem;letter-spacing:1px}
+
+    /* Contact */
+    .contact-wrap{
+      display:grid;
+      grid-template-columns:0.9fr 1.1fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    .contact-box,
+    .form-box{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:28px;
+    }
+
+    .contact-item{
+      display:flex;
+      gap:14px;
+      padding:14px 0;
+      border-bottom:1px solid #edf3f8;
+    }
+
+    .contact-item:last-child{border-bottom:none}
+
+    .contact-icon{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      background:#eaf6ff;
+      color:var(--primary);
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    .contact-icon svg{width:20px;height:20px;fill:currentColor}
+
+    .contact-item h4{
+      margin-bottom:4px;
+      color:var(--primary-dark);
+    }
+
+    .contact-item p{
+      color:var(--muted);
+      font-size:0.97rem;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    .form-group{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-bottom:14px;
+    }
+
+    label{
+      font-weight:700;
+      color:var(--primary-dark);
+      font-size:0.95rem;
+    }
+
+    input,textarea,select{
+      width:100%;
+      padding:14px 16px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:#fff;
+      color:var(--text);
+      outline:none;
+      transition:0.2s ease;
+    }
+
+    input:focus,textarea:focus,select:focus{
+      border-color:rgba(11,95,165,0.55);
+      box-shadow:0 0 0 4px rgba(11,95,165,0.08);
+    }
+
+    textarea{
+      min-height:140px;
+      resize:vertical;
+    }
+
+    .submit-btn{
+      border:none;
+      background:linear-gradient(135deg, var(--primary), var(--secondary));
+      color:white;
+      border-radius:14px;
+      padding:14px 18px;
+      font-weight:800;
+      cursor:pointer;
+      transition:0.25s ease;
+    }
+
+    .submit-btn:hover{transform:translateY(-1px)}
+
+    /* Footer */
+    footer{
+      background:var(--primary-dark);
+      color:white;
+      padding:30px 0;
+    }
+
+    .footer-grid{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .footer-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      list-style:none;
+    }
+
+    .footer-links a{
+      color:rgba(255,255,255,0.82);
+    }
+
+    .footer-links a:hover{color:white}
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .hero-grid,
+      .grid-2,
+      .contact-wrap{
+        grid-template-columns:1fr;
+      }
+
+      .benefits,
+      .products,
+      .steps,
+      .testimonials{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (max-width: 768px){
+      .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+
+      .nav-links{
+        position:fixed;
+        top:76px;
+        left:16px;
+        right:16px;
+        background:white;
+        border:1px solid var(--border);
+        border-radius:18px;
+        padding:16px;
+        display:none;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:14px;
+        box-shadow:var(--shadow);
+      }
+
+      .nav-links.show{display:flex}
+
+      .nav-cta{display:none}
+
+      .hero{
+        padding:90px 0 70px;
+      }
+
+      .hero-card-grid,
+      .benefits,
+      .products,
+      .steps,
+      .testimonials,
+      .form-grid{
+        grid-template-columns:1fr;
+      }
+
+      section{padding:64px 0}
+    }
+
+    @media (max-width: 480px){
+      .container{width:min(100% - 24px, var(--max))}
+      .nav{min-height:70px}
+      .brand{font-size:0.95rem}
+      .hero h1{max-width:none}
+      .panel,.benefit-card,.product-body,.contact-box,.form-box{padding:20px}
+      .footer-grid{flex-direction:column;align-items:flex-start}
+    }
+  </style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo">EVEREST PURE</div>
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#about">The Source</a>
-            <a href="#products">Products</a>
-            <a href="#logistics">Logistics</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Everest Spring Water Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 19h18L12 4 3 19zm9-11 5.2 9H6.8L12 8z"/></svg>
+        </span>
+        <span>Everest Spring Water</span>
+      </a>
 
-    <div id="home" class="hero">
-        <h1>High Altitude Purity</h1>
-        <p>Directly harvested from the pristine glaciers of Mt. Everest at 8,000 meters. Pure, oxygen-rich, and mineral-balanced water for the elite lifestyle.</p>
-        <div class="spacer"></div>
-        <a href="#products" class="cta-btn">View Our Collection</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#story">Story</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#sustainability">Sustainability</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#products" class="nav-cta">Shop Now</a>
     </div>
+  </header>
 
-    <section id="about">
-        <div class="section-title">
-            <h2>The Source</h2>
-            <p>Untouched by civilization, our water is naturally filtered through layers of Himalayan minerals.</p>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Pure Himalayan Water • Nepal & Worldwide</div>
+          <h1>Water from the heart of Mount Everest</h1>
+          <p>
+            Everest Spring Water delivers premium Himalayan water sourced with care, bottled with modern quality standards,
+            and shipped across Nepal and international markets.
+          </p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary">Explore Products</a>
+            <a href="#contact" class="btn btn-light">Contact Sales</a>
+          </div>
         </div>
-        <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
-            <div style="flex: 1; min-width: 300px;">
-                <p>Everest Pure is not just water; it is a testament to nature's perfection. Every drop is collected using sustainable gravity-flow systems that preserve the natural molecular structure of the glacial ice. Our commitment to the mountain ensures that for every liter sold, we contribute to the Khumbu region's environmental preservation.</p>
-                <br>
-                <p>We utilize carbon-neutral transport to bring this "Liquid Diamond" from the roof of the world to your doorstep in Kathmandu or any capital city worldwide.</p>
+
+        <div class="hero-card">
+          <div class="hero-card-grid">
+            <div class="stat">
+              <strong>8+</strong>
+              <span>Product options</span>
             </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Natural source</span>
+            </div>
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>Delivery support</span>
+            </div>
+            <div class="stat">
+              <strong>Global</strong>
+              <span>Shipping available</span>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container grid-2">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80" alt="Mount Everest landscape" />
+        </div>
+        <div class="panel">
+          <h3>Our Story</h3>
+          <p>
+            Our journey began with a simple idea: to share the freshness and purity of the Himalayas with the world.
+            Sourced from pristine mountain regions near Mount Everest, our water is collected with strict quality control
+            and handled in hygienic, modern bottling facilities.
+          </p>
+          <p>
+            We believe a premium water brand should represent more than taste. It should reflect trust, safety, sustainability,
+            and a deep respect for nature. That is why every bottle carries the spirit of the mountains and the promise
+            of purity.
+          </p>
+          <p>
+            From Nepal to international destinations, Everest Spring Water is made for people who value clean hydration,
+            refined quality, and a brand with a story.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="container">
+        <div class="section-head">
+          <h2>Health Benefits</h2>
+          <p>
+            Clean hydration supports daily wellness. Our water is designed to deliver freshness, mineral balance,
+            and a smooth drinking experience.
+          </p>
+        </div>
+
+        <div class="benefits">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2 4 20h16L12 2zm0 4.7L17.5 18h-11L12 6.7z"/></svg>
+            </div>
+            <h3>Pure and Clean</h3>
+            <p>Carefully sourced and processed to maintain clean, crisp taste with consistent quality.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.6 12 21 12 21z"/></svg>
+            </div>
+            <h3>Supports Hydration</h3>
+            <p>Helps keep your body hydrated throughout the day, especially in hot climates and active routines.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.3 4.2 1 6-5.7-3-5.7 3 1-6L3 8.9 9 8l3-6z"/></svg>
+            </div>
+            <h3>Mineral-Rich Profile</h3>
+            <p>Natural mountain water may contain a balanced mineral profile that contributes to refreshing taste.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="products">
-        <div class="section-title">
-            <h2>Luxury Sizes</h2>
-            <p>Available in premium glass and BPA-free options</p>
+      <div class="container">
+        <div class="section-head">
+          <h2>Product Options</h2>
+          <p>
+            Choose from multiple sizes and packaging formats for homes, offices, retail stores, events, and export supply.
+          </p>
         </div>
-        
-        <div class="product-grid">
-            <div class="product-card">
-                <div class="product-icon">💧</div>
-                <h3>Personal Elite</h3>
-                <p>330ml Glass Bottle</p>
-                <div class="price">NPR 450 / $4.00</div>
-                <p>Perfect for corporate boardrooms and luxury events.</p>
-            </div>
 
-            <div class="product-card">
-                <div class="product-icon">🧊</div>
-                <h3>The Explorer</h3>
-                <p>750ml Titanium Series</p>
-                <div class="price">NPR 1,200 / $12.00</div>
-                <p>Lightweight, durable, and ready for adventure.</p>
-            </div>
-
-            <div class="product-card">
-                <div class="product-icon">🌊</div>
-                <h3>Home Sanctuary</h3>
-                <p>5L Crystalline Carboy</p>
-                <div class="price">NPR 4,500 / $45.00</div>
-                <p>Monthly subscription available for home delivery.</p>
-            </div>
+        <div class="product-toolbar">
+          <div class="note">Available for Nepal delivery and international bulk orders.</div>
+          <div class="note">Premium packaging • Retail packs • Wholesale supply</div>
         </div>
+
+        <div class="products">
+          <article class="product-card">
+            <div class="thumb">
+              <img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=900&q=80" alt="250ml water bottle" />
+            </div>
+            <div class="product-body">
+              <h3>250 ml Mini Bottle</h3>
+              <div class="badge-row">
+                <span class="badge">Travel</span>
+                <span class="badge">Retail</span>
+              </div>
+              <p class="small">Compact and convenient for short trips and daily use.</p>
+              <div class="price-row">
+                <span class="price">NPR 35</span>
+                <span class="small">Per bottle</span>
+              </div>
+              <button class="product-btn">Order Now</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="thumb">
+              <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=900&q=80" alt="500ml water bottle" />
+            </div>
+            <div class="product-body">
+              <h3>500 ml Bottle</h3>
+              <div class="badge-row">
+                <span class="badge">Everyday</span>
+                <span class="badge">Popular</span>
+              </div>
+              <p class="small">The perfect size for school, office, and on-the-go hydration.</p>
+              <div class="price-row">
+                <span class="price">NPR 55</span>
+                <span class="small">Per bottle</span>
+              </div>
+              <button class="product-btn">Order Now</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="thumb">
+              <img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=900&q=80" alt="1 liter water bottle" />
+            </div>
+            <div class="product-body">
+              <h3>1 L Bottle</h3>
+              <div class="badge-row">
+                <span class="badge">Standard</span>
+                <span class="badge">Family</span>
+              </div>
+              <p class="small">Ideal for daily household use and personal hydration goals.</p>
+              <div class="price-row">
+                <span class="price">NPR 85</span>
+                <span class="small">Per bottle</span>
+              </div>
+              <button class="product-btn">Order Now</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="thumb">
+              <img src="https://images.unsplash.com/photo-1559839914-17aae19cec71?auto=format&fit=crop&w=900&q=80" alt="2 liter water bottle" />
+            </div>
+            <div class="product-body">
+              <h3>2 L Family Pack</h3>
+              <div class="badge-row">
+                <span class="badge">Family</span>
+                <span class="badge">Value</span>
+              </div>
+              <p class="small">Best for shared use at home, small gatherings, and meals.</p>
+              <div class="price-row">
+                <span class="price">NPR 130</span>
+                <span class="small">Per bottle</span>
+              </div>
+              <button class="product-btn">Order Now</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="thumb">
+              <img src="https://images.unsplash.com/photo-1590080876210-7c0f5c9c8a63?auto=format&fit=crop&w=900&q=80" alt="5 liter water container" />
+            </div>
+            <div class="product-body">
+              <h3>5 L Home Pack</h3>
+              <div class="badge-row">
+                <span class="badge">Home</span>
+                <span class="badge">Bulk</span>
+              </div>
+              <p class="small">Great for families who prefer larger containers and less waste.</p>
+              <div class="price-row">
+                <span class="price">NPR 280</span>
+                <span class="small">Per bottle</span>
+              </div>
+              <button class="product-btn">Order Now</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="thumb">
+              <img src="https://images.unsplash.com/photo-1615485737651-3c6b96c8c5ad?auto=format&fit=crop&w=900&q=80" alt="10 liter water container" />
+            </div>
+            <div class="product-body">
+              <h3>10 L Office Can</h3>
+              <div class="badge-row">
+                <span class="badge">Office</span>
+                <span class="badge">Refill</span>
+              </div>
+              <p class="small">Perfect for workplaces, counters, and medium-sized consumption.</p>
+              <div class="price-row">
+                <span class="price">NPR 500</span>
+                <span class="small">Per can</span>
+              </div>
+              <button class="product-btn">Order Now</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="thumb">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="20 liter jar" />
+            </div>
+            <div class="product-body">
+              <h3>20 L Jar</h3>
+              <div class="badge-row">
+                <span class="badge">Home</span>
+                <span class="badge">Delivery</span>
+              </div>
+              <p class="small">A practical choice for regular home delivery and heavy use.</p>
+              <div class="price-row">
+                <span class="price">NPR 850</span>
+                <span class="small">Per jar</span>
+              </div>
+              <button class="product-btn">Order Now</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="thumb">
+              <img src="https://images.unsplash.com/photo-1598514982530-0c1a98c6c1a4?auto=format&fit=crop&w=900&q=80" alt="Premium glass bottle" />
+            </div>
+            <div class="product-body">
+              <h3>Premium Glass Edition</h3>
+              <div class="badge-row">
+                <span class="badge">Luxury</span>
+                <span class="badge">Gift</span>
+              </div>
+              <p class="small">Elegant glass packaging for premium hospitality and special occasions.</p>
+              <div class="price-row">
+                <span class="price">NPR 190</span>
+                <span class="small">Per bottle</span>
+              </div>
+              <button class="product-btn">Order Now</button>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <div id="logistics" class="distribution">
-        <div class="dist-item">
-            <h3>Domestic (Nepal)</h3>
-            <p>Same-day delivery in Kathmandu, Lalitpur, and Bhaktapur. 48-hour delivery to Pokhara and Butwal.</p>
+    <section class="sustainability" id="sustainability">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sustainable Production</h2>
+          <p>
+            We value the environment as much as we value purity. Our process follows responsible packaging and efficient distribution.
+          </p>
         </div>
-        <div class="dist-item">
-            <h3>Worldwide</h3>
-            <p>Air-shipped via premium logistics to London, New York, Tokyo, and Dubai within 5-7 business days.</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Careful Sourcing</h3>
+            <p>Water is collected from protected Himalayan regions with strict quality standards.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Modern Filtration</h3>
+            <p>We maintain purity through advanced filtration and hygienic bottling systems.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>Eco Packaging</h3>
+            <p>We work toward reduced waste and recyclable packaging choices.</p>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <h3>Reliable Delivery</h3>
+            <p>Efficient distribution supports retail, wholesale, and export deliveries.</p>
+          </div>
         </div>
-        <div class="dist-item">
-            <h3>Custom Orders</h3>
-            <p>Personalized branding for 5-star hotels and private jet catering services.</p>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <h2>What Customers Say</h2>
+          <p>Trusted by households, cafés, hotels, and offices across Nepal and abroad.</p>
         </div>
+
+        <div class="testimonials">
+          <div class="quote">
+            <div class="stars">★★★★★</div>
+            <p>
+              The branding looks premium and the water has a clean, refreshing taste. Perfect for our hotel guests.
+            </p>
+            <strong>Hotel Manager, Kathmandu</strong>
+          </div>
+          <div class="quote">
+            <div class="stars">★★★★★</div>
+            <p>
+              Excellent for office delivery. The 10L and 20L packs are practical and the service is reliable.
+            </p>
+            <strong>Office Administrator, Lalitpur</strong>
+          </div>
+          <div class="quote">
+            <div class="stars">★★★★★</div>
+            <p>
+              A strong product story and beautiful packaging. Great choice for both local and international customers.
+            </p>
+            <strong>Distributor, Dubai</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact Us</h2>
+          <p>Reach out for wholesale orders, retail partnership, exports, and customer support.</p>
+        </div>
+
+        <div class="contact-wrap">
+          <div class="contact-box">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+              </div>
+              <div>
+                <h4>Office Address</h4>
+                <p>Everest Spring Water Pvt. Ltd.<br/>Kathmandu, Nepal</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.36 2.3.55 3.6.55a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.55 3.6a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
+              </div>
+              <div>
+                <h4>Phone</h4>
+                <p>+977-9800000000<br/>+977-9840000000</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 3 8 5 8-5V6l-8 5-8-5v1z"/></svg>
+              </div>
+              <div>
+                <h4>Email</h4>
+                <p>info@everestspringwater.com<br/>sales@everestspringwater.com</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2 1 7l11 5 9-4.09V17h2V7L12 2zm-7 9.5V16l7 3 7-3v-4.5L12 15 5 11.5z"/></svg>
+              </div>
+              <div>
+                <h4>Business Hours</h4>
+                <p>Sunday - Friday: 9:00 AM - 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-box">
+            <form>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="name">Full Name</label>
+                  <input id="name" type="text" placeholder="Your name" />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input id="email" type="email" placeholder="Your email" />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input id="phone" type="text" placeholder="Your phone number" />
+                </div>
+                <div class="form-group">
+                  <label for="product">Product Interest</label>
+                  <select id="product">
+                    <option>250 ml Mini Bottle</option>
+                    <option>500 ml Bottle</option>
+                    <option>1 L Bottle</option>
+                    <option>2 L Family Pack</option>
+                    <option>5 L Home Pack</option>
+                    <option>10 L Office Can</option>
+                    <option>20 L Jar</option>
+                    <option>Premium Glass Edition</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Write your inquiry here..."></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn">Send Inquiry</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Everest Spring Water</strong><br />
+        <span style="color:rgba(255,255,255,0.75)">Pure Himalayan water for Nepal and the world.</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#story">Story</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
+  </footer>
 
-    <footer id="contact">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>Contact Us</h3>
-                <p><strong>Headquarters:</strong></p>
-                <p>Khumbu Path, Ward No. 2</p>
-                <p>Kathmandu, Nepal</p>
-                <p><strong>Phone:</strong> +977-1-4200000</p>
-                <p><strong>Email:</strong> info@everestpure.com</p>
-            </div>
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
 
-            <div class="footer-section">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li>Purity Lab Reports</li>
-                    <li>Mountaineer Support Fund</li>
-                    <li>Global Distributors</li>
-                    <li>Careers at the Peak</li>
-                    <li>Sustainability Report</li>
-                </ul>
-            </div>
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
 
-            <div class="footer-section">
-                <h3>Global Inquiry</h3>
-                <form class="contact-form">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <textarea rows="4" placeholder="How can we hydrate you?"></textarea>
-                    <button type="submit" class="submit-btn">Send Inquiry</button>
-                </form>
-            </div>
-        </div>
-
-        <div class="copyright">
-            &copy; 2026 Everest Pure Himalayan Water Co. All Rights Reserved. 
-            <br>
-            <i>From the Roof of the World to the Palm of your Hand.</i>
-        </div>
-    </footer>
-
-    <script>
-        console.log("Everest Pure Website Initialized...");
-    </script>
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+      });
+    });
+  </script>
 </body>
 </html>
-
-Unmute
-Search
